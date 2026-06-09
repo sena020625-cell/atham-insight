@@ -1,18 +1,16 @@
-import os
 import requests
 import pandas as pd
-from dotenv import load_dotenv
-from pathlib import Path
-
-load_dotenv(dotenv_path=Path(__file__).parent / ".env")
+import streamlit as st
 
 try:
-    import streamlit as st
-    ACCESS_TOKEN = st.secrets.get("ACCESS_TOKEN") or os.getenv("ACCESS_TOKEN")
-    INSTAGRAM_USER_ID = st.secrets.get("INSTAGRAM_USER_ID") or os.getenv("INSTAGRAM_USER_ID") or "17841435661697302"
-except Exception:
+    ACCESS_TOKEN = st.secrets["ACCESS_TOKEN"]
+    INSTAGRAM_USER_ID = st.secrets["INSTAGRAM_USER_ID"]
+except:
+    import os
+    from dotenv import load_dotenv
+    load_dotenv()
     ACCESS_TOKEN = os.getenv("ACCESS_TOKEN")
-    INSTAGRAM_USER_ID = os.getenv("INSTAGRAM_USER_ID") or "17841435661697302"
+    INSTAGRAM_USER_ID = os.getenv("INSTAGRAM_USER_ID")
 
 API_VERSION = "v21.0"
 BASE_URL = f"https://graph.instagram.com/{API_VERSION}"
